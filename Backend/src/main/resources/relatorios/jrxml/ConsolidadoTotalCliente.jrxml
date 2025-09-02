@@ -1,0 +1,806 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.0.0.final using JasperReports Library version 6.0.0  -->
+<!-- 2020-08-26T11:28:48 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Consolidado" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f6ab7f56-11a6-49ff-acc6-9fa1f648fb0d">
+	<property name="ireport.zoom" value="1.331000000000026"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#E6F3FF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Table Dataset 1" uuid="0d57627d-859c-42f1-8c86-ae3069f0c363"/>
+	<parameter name="COD_PARTICIPANTE" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="COD_PESQ" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="PICTURE_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="EXIBE_FREQUENCIA" class="java.lang.Boolean"/>
+	<parameter name="p_sql" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression>
+			<![CDATA[
+				"SELECT * from tabulacao as t, pesquisa as p where p.id = t.cod_pesq and t.cod_pesq = $P!{COD_PESQ} and t.cod_participante = $P!{COD_PARTICIPANTE} order by p.nome, t.nome_cargo_patrocinadora"
+				]]>
+		</defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[$P!{p_sql}]]>
+	</queryString>
+	<!--<queryString>
+		<![CDATA[SELECT nome_patrocinadora, cod_patrocinadora, nome_participante, nome_cargo_patrocinadora, nome_cargo_pesquisada, cod_participante, t.mes, t.ano, cod_cargo, menor_sal_empresa, menor_sal_mercado, desvio_menor_sal, maior_sal_empresa, maior_sal_mercado, desvio_maior_sal, MAP_empresa, MAP_mercado, desvio_MAP, prim_quartil_empresa, prim_quartil_mercado, desvio_prim_quartil, mediana_empresa, mediana_mercado, desvio_mediana, terc_quartil_empresa, terc_quartil_mercado, menor_sal_empresa_nominal, menor_sal_mercado_nominal, desvio_menor_sal_nominal, maior_sal_empresa_nominal, maior_sal_mercado_nominal, desvio_maior_sal_nominal, MAP_empresa_nominal, MAP_mercado_nominal, desvio_MAP_nominal, prim_quartil_empresa_nominal, prim_quartil_mercado_nominal, desvio_prim_quartil_nominal, mediana_empresa_nominal, mediana_mercado_nominal, desvio_mediana_nominal, terc_quartil_empresa_nominal, terc_quartil_mercado_nominal, desvio_terc_quartil_nominal,p.nome, desvio_terc_quartil, frequencia_empresa, frequencia_mercado, coeficiente_variacao, numero_desvio_padrao, p.id, t.cod_pesq,t.cargo from TABULACAO as t, pesquisa as p where p.id = t.cod_pesq and t.cod_pesq = $P!{COD_PESQ} and t.cod_participante = $P!{COD_PARTICIPANTE} order by p.nome, t.nome_cargo_patrocinadora]]>
+	</queryString>
+	<field name="cargo" class="java.lang.Integer"/>-->
+	<field name="nome_patrocinadora" class="java.lang.String"/>
+	<field name="cod_patrocinadora" class="java.lang.String"/>
+	<field name="nome_participante" class="java.lang.String"/>
+	<field name="nome_cargo_patrocinadora" class="java.lang.String"/>
+	<field name="nome_cargo_pesquisada" class="java.lang.String"/>
+	<field name="cod_participante" class="java.lang.String"/>
+	<field name="mes" class="java.lang.String"/>
+	<field name="ano" class="java.lang.String"/>
+	<field name="cod_cargo" class="java.lang.Integer"/>
+	<field name="menor_sal_empresa" class="java.lang.Double"/>
+	<field name="menor_sal_mercado" class="java.lang.Double"/>
+	<field name="desvio_menor_sal" class="java.lang.Double"/>
+	<field name="maior_sal_empresa" class="java.lang.Double"/>
+	<field name="maior_sal_mercado" class="java.lang.Double"/>
+	<field name="desvio_maior_sal" class="java.lang.Double"/>
+	<field name="MAP_empresa" class="java.lang.Double"/>
+	<field name="MAP_mercado" class="java.lang.Double"/>
+	<field name="desvio_MAP" class="java.lang.Double"/>
+	<field name="prim_quartil_empresa" class="java.lang.Double"/>
+	<field name="prim_quartil_mercado" class="java.lang.Double"/>
+	<field name="desvio_prim_quartil" class="java.lang.Double"/>
+	<field name="mediana_empresa" class="java.lang.Double"/>
+	<field name="mediana_mercado" class="java.lang.Double"/>
+	<field name="desvio_mediana" class="java.lang.Double"/>
+	<field name="terc_quartil_empresa" class="java.lang.Double"/>
+	<field name="terc_quartil_mercado" class="java.lang.Double"/>
+	<field name="menor_sal_empresa_nominal" class="java.lang.Double"/>
+	<field name="menor_sal_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_menor_sal_nominal" class="java.lang.Double"/>
+	<field name="maior_sal_empresa_nominal" class="java.lang.Double"/>
+	<field name="maior_sal_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_maior_sal_nominal" class="java.lang.Double"/>
+	<field name="MAP_empresa_nominal" class="java.lang.Double"/>
+	<field name="MAP_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_MAP_nominal" class="java.lang.Double"/>
+	<field name="prim_quartil_empresa_nominal" class="java.lang.Double"/>
+	<field name="prim_quartil_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_prim_quartil_nominal" class="java.lang.Double"/>
+	<field name="mediana_empresa_nominal" class="java.lang.Double"/>
+	<field name="mediana_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_mediana_nominal" class="java.lang.Double"/>
+	<field name="terc_quartil_empresa_nominal" class="java.lang.Double"/>
+	<field name="terc_quartil_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_terc_quartil_nominal" class="java.lang.Double"/>
+	<field name="nome" class="java.lang.String"/>
+	<field name="desvio_terc_quartil" class="java.lang.Double"/>
+	<field name="frequencia_empresa" class="java.lang.Integer"/>
+	<field name="frequencia_mercado" class="java.lang.Integer"/>
+	<field name="coeficiente_variacao" class="java.lang.Double"/>
+	<field name="numero_desvio_padrao" class="java.lang.Double"/>
+	<field name="id" class="java.lang.String"/>
+	<field name="cod_pesq" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="151" splitType="Stretch">
+			<rectangle radius="5">
+				<reportElement x="390" y="134" width="74" height="12" forecolor="#999999" backcolor="#9FC53E" uuid="f84db136-5e3e-4408-a099-18a14a53c04d">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement x="558" y="134" width="74" height="12" forecolor="#999999" backcolor="#9FC53E" uuid="c94de173-175e-4c81-811e-24c37d5acb4b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement x="726" y="134" width="74" height="12" forecolor="#999999" backcolor="#9FC53E" uuid="f98e1650-0ac4-46d8-bb49-774ce3f8b788">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<image>
+				<reportElement x="0" y="0" width="169" height="47" uuid="c0251ac8-58d9-41a7-94e4-421373fc7650"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR} + "generica.jpg"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="643" y="1" width="159" height="38" uuid="6a29a4d1-28dd-47c3-8858-88312c2b35fe"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR} + "TOTAL.png"]]></imageExpression>
+			</image>
+			<textField pattern="">
+				<reportElement x="2" y="90" width="790" height="13" forecolor="#000000" backcolor="#000000" uuid="cab65c50-1655-4bba-a68c-76b9b23fd246"/>
+				<textElement textAlignment="Center" markup="none">
+					<font fontName="Arial" size="11" pdfFontName="Helvetica" pdfEncoding=""/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mes} + " de " + $F{ano}]]></textFieldExpression>
+			</textField>
+			<textField pattern="">
+				<reportElement x="2" y="72" width="790" height="17" forecolor="#000000" backcolor="#000000" uuid="346c4584-987a-4a4b-8606-ed79e382327a"/>
+				<textElement textAlignment="Center" markup="none">
+					<font fontName="Arial" size="14" pdfFontName="Helvetica" pdfEncoding=""/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nome_participante} + " X Mercado "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="2" y="56" width="790" height="17" forecolor="#000000" backcolor="#000000" uuid="dff0c14a-dc84-469b-90fd-4c8a5afc7c5a"/>
+				<textElement textAlignment="Center" markup="none">
+					<font fontName="Arial" size="14" pdfFontName="Helvetica" pdfEncoding=""/>
+				</textElement>
+				<text><![CDATA[Consolidado Total em Dinheiro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="729" y="133" width="64" height="14" forecolor="#000000" backcolor="#000000" uuid="630e13ce-649e-4d9f-a481-c72bd9414aea">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Emp./Merc.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="115" width="119" height="13" forecolor="#000000" backcolor="#000000" uuid="90f77435-6e67-4801-90b1-cb724f15f809">
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cod/Cargo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="306" y="115" width="74" height="14" forecolor="#000000" backcolor="#000000" uuid="c0db8c31-83bb-495f-9d12-5adefeaccbd6">
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Menor Salário]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="444" y="133" width="20" height="14" forecolor="#000000" backcolor="#000000" uuid="b2b25174-5a3d-45d3-9b2c-7ac09f7c721e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[%]]></text>
+			</staticText>
+			<rectangle radius="5">
+				<reportElement x="642" y="134" width="74" height="12" forecolor="#999999" backcolor="#9D9FA2" uuid="ca6a53bf-4953-4bf8-996f-7661a9780d1a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="645" y="133" width="64" height="14" forecolor="#000000" backcolor="#000000" uuid="ed4fe3ba-c57f-445a-963b-55fbc0a50777">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Emp./Merc.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="726" y="115" width="74" height="15" forecolor="#000000" backcolor="#000000" uuid="e68900d1-fe16-47b4-a307-08d516fe3cc0">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Maior Salário]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="696" y="133" width="20" height="14" forecolor="#000000" backcolor="#000000" uuid="09effc5e-bad6-4ac4-b6f1-3ef423f98a74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[%]]></text>
+			</staticText>
+			<rectangle radius="5">
+				<reportElement x="306" y="134" width="74" height="12" forecolor="#999999" backcolor="#9D9FA2" uuid="3487fc36-196b-4361-9f60-05f0bc92b02f"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="390" y="115" width="74" height="14" forecolor="#000000" backcolor="#000000" uuid="c7f32538-46fe-4b50-aaa5-8c37ebdda990">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[1º Quartil]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="393" y="133" width="64" height="14" forecolor="#000000" backcolor="#000000" uuid="36307325-c0fc-4be0-8b9c-fd41ea3d927b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Emp./Merc.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="561" y="133" width="64" height="14" forecolor="#000000" backcolor="#000000" uuid="2cedc268-5cb4-4d80-9eee-d1890ef1350e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Emp./Merc.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="244" y="115" width="25" height="15" forecolor="#000000" backcolor="#000000" uuid="e17af3da-64ec-4761-b74c-79a6487414c8">
+					<printWhenExpression><![CDATA[$P{EXIBE_FREQUENCIA}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Freq]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="360" y="133" width="20" height="14" forecolor="#000000" backcolor="#000000" uuid="fcba94fc-d916-490b-963d-40619e4630ef"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[%]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="296" y="115" width="10" height="21" uuid="da03ca17-6c45-488e-b567-54702f4834bd">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="780" y="133" width="20" height="14" forecolor="#000000" backcolor="#000000" uuid="d5e45419-431f-4863-bfcf-afe951418c3a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[%]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="271" y="115" width="25" height="15" forecolor="#000000" backcolor="#000000" uuid="c872af1a-2b1b-4122-8a69-0dc95db3c422"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Niv]]></text>
+			</staticText>
+			<rectangle radius="5">
+				<reportElement x="474" y="134" width="74" height="12" forecolor="#999999" backcolor="#9D9FA2" uuid="c6709da7-ff23-4567-ad2a-51f8fea6d50e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="642" y="115" width="74" height="15" forecolor="#000000" backcolor="#000000" uuid="69d7ef62-f7e0-40bb-9e33-9b4172d61244">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unity" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[3º Quartil]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="528" y="133" width="20" height="14" forecolor="#000000" backcolor="#000000" uuid="77fa0c5e-276a-411f-837f-5842d63c92ae"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[%]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="558" y="115" width="74" height="14" forecolor="#000000" backcolor="#000000" uuid="6aaf9d8c-d9d0-45bc-9901-ae87a5c3ff52">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MAP]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="309" y="133" width="64" height="14" forecolor="#000000" backcolor="#000000" uuid="78514710-e883-4384-a741-15e89b1dc2ab">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Emp./Merc.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="612" y="133" width="20" height="14" forecolor="#000000" backcolor="#000000" uuid="b6514606-1574-4f29-a3ac-7f6f87afbd64"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[%]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="477" y="133" width="64" height="14" forecolor="#000000" backcolor="#000000" uuid="8dcc02a5-8ecf-48a1-961a-3bad74557dae">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Emp./Merc.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="474" y="115" width="74" height="15" forecolor="#000000" backcolor="#000000" uuid="c3b499b4-7258-408a-a064-b25c0cdd2b9a">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Mediana]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<rectangle radius="0">
+				<reportElement x="306" y="2" width="74" height="27" forecolor="#999999" backcolor="#D2D5D9" uuid="825a77d8-8f67-4250-8b2c-85ecbbf353c5">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement x="390" y="2" width="74" height="27" forecolor="#999999" backcolor="#D1E6A5" uuid="365874ce-ec56-44e4-a523-f2a802b562fe">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement x="474" y="2" width="74" height="27" forecolor="#999999" backcolor="#D2D5D9" uuid="13345996-429e-4c8f-92f1-59718abb24fd">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement x="558" y="2" width="74" height="27" forecolor="#999999" backcolor="#D1E6A5" uuid="ebe40e6b-9c8f-4569-bdcc-c8c84779da72">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement x="642" y="2" width="74" height="27" forecolor="#999999" backcolor="#D2D5D9" uuid="0fa7976c-dd4f-49c2-8595-9d6ba3b74289">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement x="726" y="2" width="74" height="27" forecolor="#999999" backcolor="#D1E6A5" uuid="388ed610-87b0-48cd-a543-6916430c6ea0">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="8" width="20" height="14" forecolor="#000000" uuid="f8092334-a40c-4ac7-af1d-601c4a6c48b4">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cod_cargo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0" isBlankWhenNull="false">
+				<reportElement key="textField-45" mode="Transparent" x="244" y="8" width="25" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="c4093519-6ef4-4039-8a63-3cfd9b64f286"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{frequencia_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-3" mode="Transparent" x="306" y="15" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="b2591653-d244-4be2-b939-3630e8278f71">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{menor_sal_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0" isBlankWhenNull="false">
+				<reportElement key="textField-5" mode="Transparent" x="350" y="3" width="30" height="26" forecolor="#000000" backcolor="#FFFFFF" uuid="a4eb8136-f62a-4e93-beb2-8596df42d39d">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_menor_sal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-12" mode="Transparent" x="306" y="2" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="33945903-208c-42dc-b90d-2befa770be81">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{menor_sal_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0" isBlankWhenNull="false">
+				<reportElement key="textField-29" mode="Transparent" x="770" y="2" width="30" height="26" forecolor="#000000" backcolor="#FFFFFF" uuid="2f0c8649-d102-48dd-acf6-d8de989bd3db">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_maior_sal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-30" mode="Transparent" x="726" y="2" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="aaf7c0b4-987d-4f7d-9a92-343936267293">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{maior_sal_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-28" mode="Transparent" x="726" y="14" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="1284f845-0289-4241-ac7e-32f652a1b732">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{maior_sal_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0" isBlankWhenNull="false">
+				<reportElement key="textField-41" mode="Transparent" x="686" y="3" width="30" height="26" forecolor="#000000" backcolor="#FFFFFF" uuid="0f5439cf-97ad-4432-af8c-8aae9c9da5cb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_terc_quartil}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-40" mode="Transparent" x="642" y="15" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="bbcd3ddd-83ef-4583-8f58-f26beb5802f0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terc_quartil_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-42" mode="Transparent" x="642" y="2" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="5c3090ac-94cf-4ae6-b8a1-25b98a365e15">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terc_quartil_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0" isBlankWhenNull="false">
+				<reportElement key="textField-32" mode="Transparent" x="602" y="3" width="30" height="26" forecolor="#000000" backcolor="#FFFFFF" uuid="91fe1e1a-eecb-4c11-aba7-02ce5eb5aa86">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box leftPadding="2" rightPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_MAP}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-31" mode="Transparent" x="558" y="14" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="1b41f6bf-206b-40b9-a639-3c018817a38d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{MAP_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-33" mode="Transparent" x="558" y="2" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="f72d82e8-cce5-4baf-a39d-119097c1572c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{MAP_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-34" mode="Transparent" x="390" y="15" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="f998ae87-7eec-4c89-a611-30aec61fc2ce">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prim_quartil_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0" isBlankWhenNull="false">
+				<reportElement key="textField-35" mode="Transparent" x="434" y="2" width="30" height="26" forecolor="#000000" backcolor="#FFFFFF" uuid="d58c124d-a7a0-4f80-8ac5-2091e343663e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_prim_quartil}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-36" mode="Transparent" x="390" y="2" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="67e3cd05-778a-431b-9045-7cfa360706f0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prim_quartil_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-39" mode="Transparent" x="474" y="2" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="d8109dc3-db73-4cc5-970b-1da6d8852194">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mediana_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0" isBlankWhenNull="false">
+				<reportElement key="textField-38" mode="Transparent" x="518" y="2" width="30" height="26" forecolor="#000000" backcolor="#FFFFFF" uuid="2dc855b3-b89f-4076-8859-a392958df7d1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_mediana}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="false">
+				<reportElement key="textField-37" mode="Transparent" x="474" y="14" width="44" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="c33aa703-3bbd-4199-b3a5-ea3189efdd7d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="5" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mediana_mercado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="20" y="8" width="220" height="14" uuid="83446d35-02bf-43bf-bbb1-7f92bdc2661b">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["-"+" "+$F{nome_cargo_patrocinadora}]]></textFieldExpression>
+			</textField>
+			<!--<textField>
+				<reportElement x="271" y="8" width="25" height="14" uuid="792221ae-dd45-4f6b-acea-ac35640e905a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>-->
+			<line>
+				<reportElement x="0" y="31" width="800" height="1" forecolor="#9FC53E" uuid="1d72d6db-8bf4-4ea4-bf75-b83044101590"/>
+			</line>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="12"/>
+	</columnFooter>
+</jasperReport>

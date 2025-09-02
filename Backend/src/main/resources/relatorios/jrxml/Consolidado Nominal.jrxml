@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Consolidado" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="99b81c13-6f64-4714-9d60-ec2c755614b1">
+	<property name="ireport.zoom" value="1.3310000000000108"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#E6F3FF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Table Dataset 1" uuid="ca82e759-1a16-43ff-93e5-2963525ef7fa"/>
+	<parameter name="PICTURE_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COD_PARTICIPANTE" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="COD_PESQ" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="p_sql" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["SELECT nome_patrocinadora, cod_patrocinadora, nome_participante, nome_cargo_patrocinadora, nome_cargo_pesquisada, cod_participante, t.mes, t.ano, cod_cargo, menor_sal_empresa, menor_sal_mercado, desvio_menor_sal, maior_sal_empresa, maior_sal_mercado, desvio_maior_sal, MAP_empresa, MAP_mercado, desvio_MAP, prim_quartil_empresa, prim_quartil_mercado, desvio_prim_quartil, mediana_empresa, mediana_mercado, desvio_mediana, terc_quartil_empresa, terc_quartil_mercado, menor_sal_empresa_nominal, menor_sal_mercado_nominal, desvio_menor_sal_nominal, maior_sal_empresa_nominal, maior_sal_mercado_nominal, desvio_maior_sal_nominal, MAP_empresa_nominal, MAP_mercado_nominal, desvio_MAP_nominal,prim_quartil_empresa_nominal, prim_quartil_mercado_nominal, desvio_prim_quartil_nominal, mediana_empresa_nominal, mediana_mercado_nominal, desvio_mediana_nominal, terc_quartil_empresa_nominal, terc_quartil_mercado_nominal, desvio_terc_quartil_nominal, p.nome, desvio_terc_quartil, frequencia_empresa, frequencia_mercado, coeficiente_variacao, numero_desvio_padrao, p.id, t.cod_pesq from tabulacao as t, pesquisa as p where p.id = t.cod_pesqand t.cod_pesq = $P!{COD_PESQ} and t.cod_participante = $P!{COD_PARTICIPANTE} order by p.nome, t.nome_cargo_patrocinadora"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[$P!{p_sql}]]>
+	</queryString>
+	<!--<queryString>
+		<![CDATA[SELECT nome_patrocinadora, cod_patrocinadora, nome_participante, nome_cargo_patrocinadora, nome_cargo_pesquisada,
+cod_participante, t.mes, t.ano, cod_cargo, menor_sal_empresa, menor_sal_mercado, desvio_menor_sal, maior_sal_empresa,
+maior_sal_mercado, desvio_maior_sal, MAP_empresa, MAP_mercado, desvio_MAP, prim_quartil_empresa, prim_quartil_mercado,
+desvio_prim_quartil, mediana_empresa, mediana_mercado, desvio_mediana, terc_quartil_empresa, terc_quartil_mercado,
+menor_sal_empresa_nominal, menor_sal_mercado_nominal, desvio_menor_sal_nominal, maior_sal_empresa_nominal,
+maior_sal_mercado_nominal, desvio_maior_sal_nominal, MAP_empresa_nominal, MAP_mercado_nominal, desvio_MAP_nominal,
+prim_quartil_empresa_nominal, prim_quartil_mercado_nominal, desvio_prim_quartil_nominal, mediana_empresa_nominal,
+mediana_mercado_nominal, desvio_mediana_nominal, terc_quartil_empresa_nominal, terc_quartil_mercado_nominal,
+desvio_terc_quartil_nominal,p.nome,
+desvio_terc_quartil, frequencia_empresa, frequencia_mercado, coeficiente_variacao, numero_desvio_padrao, p.id, t.cod_pesq
+from tabulacao as t, pesquisa as p
+where p.id = t.cod_pesq
+and t.cod_pesq = $P!{COD_PESQ}
+and t.cod_participante = $P!{COD_PARTICIPANTE}
+order by p.nome, t.nome_cargo_patrocinadora]]>
+	</queryString>-->
+	<field name="nome_patrocinadora" class="java.lang.String"/>
+	<field name="cod_patrocinadora" class="java.lang.String"/>
+	<field name="nome_participante" class="java.lang.String"/>
+	<field name="nome_cargo_patrocinadora" class="java.lang.String"/>
+	<field name="nome_cargo_pesquisada" class="java.lang.String"/>
+	<field name="cod_participante" class="java.lang.String"/>
+	<field name="mes" class="java.lang.String"/>
+	<field name="ano" class="java.lang.String"/>
+	<field name="cod_cargo" class="java.lang.Integer"/>
+	<field name="menor_sal_empresa" class="java.lang.Double"/>
+	<field name="menor_sal_mercado" class="java.lang.Double"/>
+	<field name="desvio_menor_sal" class="java.lang.Double"/>
+	<field name="maior_sal_empresa" class="java.lang.Double"/>
+	<field name="maior_sal_mercado" class="java.lang.Double"/>
+	<field name="desvio_maior_sal" class="java.lang.Double"/>
+	<field name="MAP_empresa" class="java.lang.Double"/>
+	<field name="MAP_mercado" class="java.lang.Double"/>
+	<field name="desvio_MAP" class="java.lang.Double"/>
+	<field name="prim_quartil_empresa" class="java.lang.Double"/>
+	<field name="prim_quartil_mercado" class="java.lang.Double"/>
+	<field name="desvio_prim_quartil" class="java.lang.Double"/>
+	<field name="mediana_empresa" class="java.lang.Double"/>
+	<field name="mediana_mercado" class="java.lang.Double"/>
+	<field name="desvio_mediana" class="java.lang.Double"/>
+	<field name="terc_quartil_empresa" class="java.lang.Double"/>
+	<field name="terc_quartil_mercado" class="java.lang.Double"/>
+	<field name="menor_sal_empresa_nominal" class="java.lang.Double"/>
+	<field name="menor_sal_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_menor_sal_nominal" class="java.lang.Double"/>
+	<field name="maior_sal_empresa_nominal" class="java.lang.Double"/>
+	<field name="maior_sal_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_maior_sal_nominal" class="java.lang.Double"/>
+	<field name="MAP_empresa_nominal" class="java.lang.Double"/>
+	<field name="MAP_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_MAP_nominal" class="java.lang.Double"/>
+	<field name="prim_quartil_empresa_nominal" class="java.lang.Double"/>
+	<field name="prim_quartil_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_prim_quartil_nominal" class="java.lang.Double"/>
+	<field name="mediana_empresa_nominal" class="java.lang.Double"/>
+	<field name="mediana_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_mediana_nominal" class="java.lang.Double"/>
+	<field name="terc_quartil_empresa_nominal" class="java.lang.Double"/>
+	<field name="terc_quartil_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_terc_quartil_nominal" class="java.lang.Double"/>
+	<field name="nome" class="java.lang.String"/>
+	<field name="desvio_terc_quartil" class="java.lang.Double"/>
+	<field name="frequencia_empresa" class="java.lang.Integer"/>
+	<field name="frequencia_mercado" class="java.lang.Integer"/>
+	<field name="coeficiente_variacao" class="java.lang.Double"/>
+	<field name="numero_desvio_padrao" class="java.lang.Double"/>
+	<field name="id" class="java.lang.String"/>
+	<field name="cod_pesq" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="153" splitType="Stretch">
+			<rectangle radius="0">
+				<reportElement uuid="c3b8f33f-b7f4-4c7a-b558-67da857bfc12" x="0" y="109" width="802" height="42" backcolor="#DFE6EA"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="10">
+				<reportElement uuid="c3b8f33f-b7f4-4c7a-b558-67da857bfc12" x="0" y="58" width="802" height="93" backcolor="#DFE6EA"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="181" y="134" width="88" height="12" forecolor="#999999" backcolor="#932721"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="181" y="114" width="88" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="288" y="114" width="88" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="389" y="114" width="88" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="490" y="114" width="88" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="591" y="114" width="88" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="695" y="114" width="88" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="288" y="134" width="88" height="12" forecolor="#999999" backcolor="#932721"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" mode="Opaque" x="389" y="134" width="88" height="12" forecolor="#932721" backcolor="#932721"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="490" y="134" width="88" height="12" forecolor="#999999" backcolor="#932721"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="591" y="134" width="88" height="12" forecolor="#999999" backcolor="#932721"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="695" y="134" width="88" height="12" forecolor="#999999" backcolor="#932721"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="4" y="114" width="120" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<image>
+				<reportElement uuid="bd9b8010-bf6b-4a0d-a599-4843da66e99e" x="0" y="0" width="169" height="47"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"generica.jpg"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="248fc04a-0b77-43eb-8ca8-698a9246cc51" x="643" y="1" width="159" height="38"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"TOTAL.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="ba5b89c6-3f8f-4985-b399-aeadbfd6d6d3" x="5" y="115" width="119" height="13" forecolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Cod/Cargo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c0e31c40-f7dd-42c7-a869-47efba2d3fdf" x="182" y="115" width="87" height="14" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Menor Salario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="bf147b79-5065-40c6-afde-fa8afcc9460d" x="288" y="115" width="88" height="14" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				
+				<text><![CDATA[1º Quartil]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b870b5ef-a218-4571-b765-1f538a37c715" x="389" y="115" width="88" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Mediana]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="bb4852a6-e65f-45e9-8c90-bc889c8eaf94" x="490" y="115" width="88" height="13" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[MAP]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="5185bb37-b60d-4fdd-bb55-82378b6829fd" x="591" y="115" width="88" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[3º Quartil]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="22a3f45c-172f-40e2-95a3-8fb36b672a79" x="695" y="115" width="88" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Maior Sálario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="182" y="134" width="24" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Emp]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="247" y="134" width="9" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icondelt.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="288" y="134" width="24" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Emp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="389" y="134" width="24" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Emp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="421" y="134" width="25" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Merc]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="490" y="134" width="21" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Emp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="522" y="134" width="25" height="13" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Merc]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="591" y="134" width="21" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Emp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="623" y="134" width="25" height="13" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Merc]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="695" y="134" width="21" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Emp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="727" y="134" width="25" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Merc]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="255" y="134" width="14" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon%.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="354" y="134" width="9" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icondelt.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="362" y="134" width="14" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon%.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="455" y="134" width="9" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icondelt.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="463" y="134" width="14" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon%.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="556" y="134" width="9" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icondelt.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="564" y="134" width="14" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon%.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="657" y="134" width="9" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icondelt.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="665" y="134" width="14" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon%.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="769" y="134" width="14" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon%.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="1ab69d5f-ee5d-4076-898d-f8c176e40f45" x="761" y="134" width="9" height="12" forecolor="#FFFFFF"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icondelt.png"]]></imageExpression>
+			</image>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="149" y="114" width="25" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="149" y="115" width="25" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Freq]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="320" y="134" width="25" height="13" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Merc]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3f1ae9be-e6b2-42ae-a3e4-0fb27e8ae118" x="213" y="134" width="25" height="13" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<text><![CDATA[Merc]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="b2e7e013-554b-46cc-8bcb-afbad9f652f4" x="170" y="57" width="463" height="38" forecolor="#932721" backcolor="#000000"/>
+				<textElement textAlignment="Center" markup="none">
+					<font fontName="SansSerif" size="14" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Consolidado Remuneração Fixa \n"
++ $F{nome_participante} + " X Mercado - " +
+$F{mes} + " de " + $F{ano}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<rectangle>
+				<reportElement uuid="aefca874-4c4a-4b36-8891-15d36db7ebf5" x="0" y="2" width="802" height="21" backcolor="#DFE6EA"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="-168" y="-11" width="120" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="149" y="6" width="25" height="13" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="288" y="6" width="88" height="13" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="389" y="6" width="88" height="13" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="591" y="6" width="88" height="14" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="490" y="6" width="88" height="13" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="695" y="6" width="88" height="14" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="181" y="6" width="88" height="12" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement uuid="06b35fd2-7b1f-4319-879a-134b45aff039" x="2" y="5" width="10" height="13" forecolor="#000000"/>
+				<textElement textAlignment="Right">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cod_cargo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="59bc3888-b3fd-49a4-b0f4-fd7c2303f15b" x="13" y="6" width="134" height="12"/>
+				<textElement>
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["-"+" "+$F{nome_cargo_patrocinadora}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="bf9034de-f593-4547-aadf-d885004f6ad3" x="490" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{MAP_empresa_nominal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="51d83c6b-17e7-4334-8e9e-9e2610c9f3c5" x="149" y="6" width="25" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{frequencia_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="bf9034de-f593-4547-aadf-d885004f6ad3" x="695" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{maior_sal_empresa_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="bf9034de-f593-4547-aadf-d885004f6ad3" x="389" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mediana_empresa_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="fb78a29e-7895-41ec-a856-e1025d2667c0" x="523" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{MAP_mercado_nominal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="8b63953b-3880-4035-b708-4b3ea8897b9d" x="761" y="6" width="18" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_maior_sal_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="bf9034de-f593-4547-aadf-d885004f6ad3" x="181" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{menor_sal_empresa_nominal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="8b63953b-3880-4035-b708-4b3ea8897b9d" x="353" y="6" width="18" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_prim_quartil_nominal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="8b63953b-3880-4035-b708-4b3ea8897b9d" x="454" y="6" width="18" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_mediana_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="bf9034de-f593-4547-aadf-d885004f6ad3" x="591" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terc_quartil_empresa_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="fb78a29e-7895-41ec-a856-e1025d2667c0" x="214" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{menor_sal_mercado_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="fb78a29e-7895-41ec-a856-e1025d2667c0" x="728" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{maior_sal_mercado_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="bf9034de-f593-4547-aadf-d885004f6ad3" x="288" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prim_quartil_empresa_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="fb78a29e-7895-41ec-a856-e1025d2667c0" x="624" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terc_quartil_mercado_nominal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="8b63953b-3880-4035-b708-4b3ea8897b9d" x="656" y="6" width="18" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_terc_quartil_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="fb78a29e-7895-41ec-a856-e1025d2667c0" x="422" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mediana_mercado_nominal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement uuid="fb78a29e-7895-41ec-a856-e1025d2667c0" x="321" y="6" width="28" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prim_quartil_mercado_nominal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="8b63953b-3880-4035-b708-4b3ea8897b9d" x="555" y="6" width="18" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_MAP_nominal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="8b63953b-3880-4035-b708-4b3ea8897b9d" x="245" y="6" width="18" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_menor_sal_nominal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="33"/>
+	</columnFooter>
+</jasperReport>

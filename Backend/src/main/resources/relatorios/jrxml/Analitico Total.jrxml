@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="total1" pageWidth="600" pageHeight="900" columnWidth="560" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9ace83c6-b00f-4650-a131-0735889f3f85">
+	<property name="ireport.zoom" value="1.4641000000000082"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="425"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.scriptlethandling" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="PICTURE_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBRPT_EMPRESAS" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COD_PESQ" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="COD_PARTICIPANTE" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="SUBREPORT_SALARIOS" class="java.lang.String"/>
+	<parameter name="p_sql" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression>
+			<![CDATA[
+				"select * from tabulacao as t, pesquisa as p where p.id = t.cod_pesq and t.cod_pesq = $P!{COD_PESQ} and t.cod_participante = $P!{COD_PARTICIPANTE} order by p.nome, t.cod_cargo, t.nome_cargo_patrocinadora"
+				]]>
+		</defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[$P!{p_sql}]]>
+	</queryString>
+<!--	<queryString>
+		<![CDATA[SELECT nome_patrocinadora, cod_patrocinadora, nome_participante, nome_cargo_patrocinadora, nome_cargo_pesquisada,
+cod_participante, t.mes, t.ano, cod_cargo, menor_sal_empresa, menor_sal_mercado,maior_sal_geral_total, desvio_menor_sal, maior_sal_empresa,
+maior_sal_mercado, desvio_maior_sal, MAP_empresa, MAP_mercado, desvio_MAP, prim_quartil_empresa, prim_quartil_mercado,
+desvio_prim_quartil, mediana_empresa, mediana_mercado, desvio_mediana, terc_quartil_empresa, terc_quartil_mercado,
+menor_sal_empresa_nominal, menor_sal_mercado_nominal, desvio_menor_sal_nominal, maior_sal_empresa_nominal,
+maior_sal_mercado_nominal, desvio_maior_sal_nominal, MAP_empresa_nominal, MAP_mercado_nominal, desvio_MAP_nominal,
+prim_quartil_empresa_nominal, prim_quartil_mercado_nominal, desvio_prim_quartil_nominal, mediana_empresa_nominal,
+mediana_mercado_nominal, desvio_mediana_nominal, terc_quartil_empresa_nominal, terc_quartil_mercado_nominal,
+desvio_terc_quartil_nominal,p.nome, desvio_terc_quartil, frequencia_empresa, frequencia_mercado,
+coeficiente_variacao, numero_desvio_padrao, p.codigo, t.cod_pesq, p.tiporemuneracao
+from tabulacao as t, pesquisa as p
+where p.codigo = t.cod_pesq
+and t.cod_pesq = $P{COD_PESQ}
+and t.cod_participante = $P{COD_PARTICIPANTE}
+order by p.nome, t.cod_cargo, t.nome_cargo_patrocinadora]]>
+	</queryString>
+	-->
+	<field name="nome_patrocinadora" class="java.lang.String"/>
+	<field name="cod_patrocinadora" class="java.lang.String"/>
+	<field name="nome_participante" class="java.lang.String"/>
+	<field name="nome_cargo_patrocinadora" class="java.lang.String"/>
+	<field name="nome_cargo_pesquisada" class="java.lang.String"/>
+	<field name="cod_participante" class="java.lang.String"/>
+	<field name="mes" class="java.lang.String"/>
+	<field name="ano" class="java.lang.String"/>
+	<field name="cod_cargo" class="java.lang.Integer"/>
+	<field name="menor_sal_empresa" class="java.lang.Double"/>
+	<field name="menor_sal_mercado" class="java.lang.Double"/>
+	<field name="maior_sal_geral_total" class="java.lang.Double"/>
+	<field name="desvio_menor_sal" class="java.lang.Double"/>
+	<field name="maior_sal_empresa" class="java.lang.Double"/>
+	<field name="maior_sal_mercado" class="java.lang.Double"/>
+	<field name="desvio_maior_sal" class="java.lang.Double"/>
+	<field name="MAP_empresa" class="java.lang.Double"/>
+	<field name="MAP_mercado" class="java.lang.Double"/>
+	<field name="desvio_MAP" class="java.lang.Double"/>
+	<field name="prim_quartil_empresa" class="java.lang.Double"/>
+	<field name="prim_quartil_mercado" class="java.lang.Double"/>
+	<field name="desvio_prim_quartil" class="java.lang.Double"/>
+	<field name="mediana_empresa" class="java.lang.Double"/>
+	<field name="mediana_mercado" class="java.lang.Double"/>
+	<field name="desvio_mediana" class="java.lang.Double"/>
+	<field name="terc_quartil_empresa" class="java.lang.Double"/>
+	<field name="terc_quartil_mercado" class="java.lang.Double"/>
+	<field name="menor_sal_empresa_nominal" class="java.lang.Double"/>
+	<field name="menor_sal_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_menor_sal_nominal" class="java.lang.Double"/>
+	<field name="maior_sal_empresa_nominal" class="java.lang.Double"/>
+	<field name="maior_sal_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_maior_sal_nominal" class="java.lang.Double"/>
+	<field name="MAP_empresa_nominal" class="java.lang.Double"/>
+	<field name="MAP_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_MAP_nominal" class="java.lang.Double"/>
+	<field name="prim_quartil_empresa_nominal" class="java.lang.Double"/>
+	<field name="prim_quartil_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_prim_quartil_nominal" class="java.lang.Double"/>
+	<field name="mediana_empresa_nominal" class="java.lang.Double"/>
+	<field name="mediana_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_mediana_nominal" class="java.lang.Double"/>
+	<field name="terc_quartil_empresa_nominal" class="java.lang.Double"/>
+	<field name="terc_quartil_mercado_nominal" class="java.lang.Double"/>
+	<field name="desvio_terc_quartil_nominal" class="java.lang.Double"/>
+	<field name="nome" class="java.lang.String"/>
+	<field name="desvio_terc_quartil" class="java.lang.Double"/>
+	<field name="frequencia_empresa" class="java.lang.Integer"/>
+	<field name="frequencia_mercado" class="java.lang.Integer"/>
+	<field name="coeficiente_variacao" class="java.lang.Double"/>
+	<field name="numero_desvio_padrao" class="java.lang.Double"/>
+	<field name="id" class="java.lang.String"/>
+	<field name="cod_pesq" class="java.lang.String"/>
+	<field name="tiporemuneracao" class="java.lang.String"/>
+	<variable name="Pesquisa_COUNT" class="java.lang.Integer"/>
+	<variable name="Pesquisa2_COUNT" class="java.lang.Integer"/>
+	<variable name="Pesquisa3_COUNT" class="java.lang.Integer"/>
+	<group name="Cargo" isStartNewPage="true" isResetPageNumber="true">
+		<groupExpression><![CDATA[$F{nome}]]></groupExpression>
+		<groupHeader>
+			<band height="49">
+				<subreport>
+					<reportElement uuid="b0fa4432-e7a4-4bcc-a742-36bc571792cc" x="-15" y="1" width="591" height="40"/>
+					<subreportParameter name="SUBREPORT_DIR">
+						<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="SUBRPT_EMPRESAS">
+						<subreportParameterExpression><![CDATA[$P{SUBRPT_EMPRESAS}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="SUBREPORT_SALARIOS">
+						<subreportParameterExpression><![CDATA[$P{SUBREPORT_SALARIOS}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="COD_PARTICIPANTE">
+						<subreportParameterExpression><![CDATA[$P{COD_PARTICIPANTE}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="PICTURE_DIR">
+						<subreportParameterExpression><![CDATA[$P{PICTURE_DIR}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="COD_PESQ">
+						<subreportParameterExpression><![CDATA[$P{COD_PESQ}]]></subreportParameterExpression>
+					</subreportParameter>
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				</subreport>
+			</band>
+			<band height="62">
+				<subreport isUsingCache="true">
+					<reportElement uuid="f56d035b-2527-44b8-80f1-7063e30749e8" key="subreport-3" mode="Opaque" x="-15" y="11" width="591" height="40" forecolor="#000000" backcolor="#FFFFFF"/>
+					<parametersMapExpression><![CDATA[$P{SUBREPORT_DIR} + $P{SUBRPT_EMPRESAS}]]></parametersMapExpression>
+					<subreportParameter name="SUBREPORT_DIR">
+						<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="SUBRPT_EMPRESAS">
+						<subreportParameterExpression><![CDATA[$P{SUBRPT_EMPRESAS}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="SUBREPORT_SALARIOS">
+						<subreportParameterExpression><![CDATA[$P{SUBREPORT_SALARIOS}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="COD_PARTICIPANTE">
+						<subreportParameterExpression><![CDATA[$P{COD_PARTICIPANTE}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="PICTURE_DIR">
+						<subreportParameterExpression><![CDATA[$P{PICTURE_DIR}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="COD_PESQ">
+						<subreportParameterExpression><![CDATA[$P{COD_PESQ}]]></subreportParameterExpression>
+					</subreportParameter>
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				</subreport>
+			</band>
+			<band height="50">
+				<subreport>
+					<reportElement uuid="6c07ed33-e82d-4af1-85da-3c5e376ac02f" x="-15" y="0" width="591" height="40"/>
+					<subreportParameter name="SUBREPORT_DIR">
+						<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="SUBRPT_EMPRESAS">
+						<subreportParameterExpression><![CDATA[$P{SUBRPT_EMPRESAS}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="SUBREPORT_SALARIOS">
+						<subreportParameterExpression><![CDATA[$P{SUBREPORT_SALARIOS}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="COD_PARTICIPANTE">
+						<subreportParameterExpression><![CDATA[$P{COD_PARTICIPANTE}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="PICTURE_DIR">
+						<subreportParameterExpression><![CDATA[$P{PICTURE_DIR}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="COD_PESQ">
+						<subreportParameterExpression><![CDATA[$P{COD_PESQ}]]></subreportParameterExpression>
+					</subreportParameter>
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="42"/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="399" splitType="Stretch">
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="0" y="69" width="560" height="330" forecolor="#DFE6EA" backcolor="#DFE6EA"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="152" y="345" width="298" height="31" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement uuid="d106b53b-f390-445b-b701-718341b32040" mode="Transparent" x="156" y="345" width="71" height="31" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Maior Salário"]]></textFieldExpression>
+			</textField>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="153" y="269" width="297" height="31" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement uuid="d106b53b-f390-445b-b701-718341b32040" mode="Transparent" x="156" y="269" width="71" height="31" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["MAP"]]></textFieldExpression>
+			</textField>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="152" y="192" width="298" height="31" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="153" y="231" width="297" height="31" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="152" y="306" width="298" height="31" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement uuid="d106b53b-f390-445b-b701-718341b32040" mode="Transparent" x="156" y="306" width="71" height="31" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["3º Quartil"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="d106b53b-f390-445b-b701-718341b32040" mode="Transparent" x="156" y="192" width="71" height="31" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["1º Quartil"]]></textFieldExpression>
+			</textField>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="334" y="119" width="45" height="12" forecolor="#999999" backcolor="#932721"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="333" y="134" width="46" height="12" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="a1ae2073-07bc-43c6-94bf-3f0661b43d85" mode="Transparent" x="336" y="133" width="24" height="12" forecolor="#FFFFFF" backcolor="#0BFFFF"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Freq:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a1ae2073-07bc-43c6-94bf-3f0661b43d85" mode="Transparent" x="336" y="118" width="23" height="12" forecolor="#FFFFFF" backcolor="#C1FFFF"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Freq:]]></text>
+			</staticText>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="387" y="119" width="63" height="28" forecolor="#6D6F71" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="231" y="102" width="219" height="15" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement uuid="7abc9942-2707-4721-90c8-590358f58e08" x="175" y="78" width="50" height="15" forecolor="#A33838"/>
+				<textElement verticalAlignment="Top" markup="none">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cod_cargo}]]></textFieldExpression>
+			</textField>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="152" y="155" width="298" height="31" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="10">
+				<reportElement uuid="c3b8f33f-b7f4-4c7a-b558-67da857bfc12" x="160" y="2" width="229" height="32" backcolor="#DFE6EA"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<image>
+				<reportElement uuid="8d98d8ba-7928-4ae5-9d24-b8b9caf83904" x="459" y="2" width="99" height="31"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"TOTAL.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="f903d589-ec49-4c59-b3f2-8b1928a272ac" x="1" y="2" width="111" height="31"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"generica.jpg"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement uuid="d106b53b-f390-445b-b701-718341b32040" mode="Transparent" x="156" y="155" width="71" height="31" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Menor Salário"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="a1ae2073-07bc-43c6-94bf-3f0661b43d85" x="154" y="78" width="21" height="15" forecolor="#932721"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cod:]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement uuid="36445db6-01a3-4018-8b00-473eed732969" key="textField-29" mode="Transparent" x="359" y="133" width="20" height="12" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{frequencia_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="a57a0d25-bcc7-4504-aed2-49bddf9652fd" key="textField-38" mode="Transparent" x="231" y="194" width="148" height="13" forecolor="#932721" backcolor="#990000"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{prim_quartil_empresa},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="8b877888-8367-489f-8065-9a526ffb879b" key="textField-43" mode="Transparent" x="231" y="271" width="148" height="13" forecolor="#932721" backcolor="#990000"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{MAP_empresa},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="6268e474-1569-4d3a-bf19-639ab679a9c9" key="textField-32" mode="Transparent" x="231" y="308" width="148" height="13" forecolor="#932721" backcolor="#990000"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{terc_quartil_empresa},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="319cce1b-d1f5-40fd-8202-c9ec641882d1" key="textField-44" mode="Transparent" x="231" y="347" width="148" height="13" forecolor="#932721" backcolor="#990000"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{maior_sal_empresa},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="0ad4026a-f448-45c4-83c8-97b656d0a43b" key="textField-49" mode="Transparent" x="231" y="362" width="148" height="13" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{maior_sal_mercado},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="04cad3fc-e1ce-4221-8cf2-85c694e0a270" key="textField-42" mode="Transparent" x="231" y="286" width="148" height="13" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{MAP_mercado},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="2d0636bd-9613-4420-839b-610c56774368" key="textField-39" mode="Transparent" x="231" y="209" width="148" height="13" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{prim_quartil_mercado},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="844448e6-2197-4ac1-b6fc-d4d18703d9a2" key="textField-36" mode="Transparent" x="231" y="248" width="148" height="13" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{mediana_mercado},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="7de5a0d7-574f-4472-a030-95851f67e332" key="textField-33" mode="Transparent" x="231" y="323" width="148" height="13" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{terc_quartil_mercado},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="d7023bb7-312a-4d8e-b02a-038bb314c65c" key="textField-47" mode="Transparent" x="400" y="164" width="36" height="13" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_menor_sal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="91289cf5-6997-44d0-aef0-a9a8283209b6" key="textField-48" mode="Transparent" x="400" y="354" width="36" height="13" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_maior_sal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="5cc8e1c2-bbe9-46c2-8a45-68f369b8334f" key="textField-41" mode="Transparent" x="400" y="278" width="36" height="13" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_MAP}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="b548eb16-9c16-44f5-bd3a-9843acf6b186" key="textField-40" mode="Transparent" x="400" y="202" width="36" height="13" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_prim_quartil}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="47a98335-f228-4c63-8e83-58edc38ed708" key="textField-35" mode="Transparent" x="400" y="240" width="36" height="13" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_mediana}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="ff3e7c5b-8969-4517-9a53-ea0779f6f782" key="textField-34" mode="Transparent" x="400" y="315" width="36" height="13" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{desvio_terc_quartil}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement uuid="36445db6-01a3-4018-8b00-473eed732969" key="textField-29" mode="Transparent" x="359" y="118" width="20" height="12" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{frequencia_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="844448e6-2197-4ac1-b6fc-d4d18703d9a2" key="textField-36" mode="Transparent" x="231" y="233" width="148" height="13" forecolor="#932721" backcolor="#990000"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{mediana_empresa},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="a1ae2073-07bc-43c6-94bf-3f0661b43d85" x="231" y="102" width="219" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Total em Dinheiro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a1ae2073-07bc-43c6-94bf-3f0661b43d85" x="387" y="119" width="63" height="27" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[%]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="fe73bc83-6591-47ee-8323-44e64e820d26" x="160" y="2" width="229" height="31" forecolor="#932721" backcolor="#000000"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="14" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Relatório Analítico]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="7abc9942-2707-4721-90c8-590358f58e08" x="228" y="78" width="222" height="20" forecolor="#932721"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="SansSerif" size="14" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nome_cargo_pesquisada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="d106b53b-f390-445b-b701-718341b32040" mode="Transparent" x="157" y="231" width="71" height="31" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Mediana"]]></textFieldExpression>
+			</textField>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="154" y="102" width="73" height="45" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="a1ae2073-07bc-43c6-94bf-3f0661b43d85" x="154" y="102" width="71" height="44" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Medidas Estatísticas]]></text>
+			</staticText>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="231" y="134" width="99" height="13" forecolor="#848D95" backcolor="#848D95"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="8a6cba9b-edb3-466d-a5d3-a15cc84de1e6" x="231" y="119" width="99" height="12" forecolor="#999999" backcolor="#932721"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="a1ae2073-07bc-43c6-94bf-3f0661b43d85" mode="Transparent" x="231" y="120" width="99" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Empresa]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a1ae2073-07bc-43c6-94bf-3f0661b43d85" x="231" y="135" width="99" height="12" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Mercado]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="a23b6191-9711-4f94-99b6-c585c9b8a26a" key="textField-50" mode="Transparent" x="231" y="172" width="148" height="13" forecolor="#9BA2A8" backcolor="#9BA2A8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{menor_sal_mercado},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement uuid="83cf0430-065e-4c46-9789-c28a535895d1" key="textField-45" mode="Transparent" x="231" y="156" width="148" height="13" forecolor="#932721" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[com.erhemunerar.reports.Barrinhas.getBarrinhas($F{menor_sal_empresa},$F{maior_sal_geral_total})]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="83cf0430-065e-4c46-9789-c28a535895d1" key="textField-45" mode="Transparent" x="236" y="156" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{menor_sal_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="a23b6191-9711-4f94-99b6-c585c9b8a26a" key="textField-50" mode="Transparent" x="236" y="172" width="100" height="13" forecolor="#FFFFFF" backcolor="#9BA2A8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{menor_sal_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="a57a0d25-bcc7-4504-aed2-49bddf9652fd" key="textField-38" mode="Transparent" x="236" y="194" width="100" height="13" forecolor="#FFFFFF" backcolor="#990000"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prim_quartil_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="2d0636bd-9613-4420-839b-610c56774368" key="textField-39" mode="Transparent" x="236" y="209" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prim_quartil_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="319cce1b-d1f5-40fd-8202-c9ec641882d1" key="textField-44" mode="Transparent" x="236" y="347" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{maior_sal_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="8b877888-8367-489f-8065-9a526ffb879b" key="textField-43" mode="Transparent" x="236" y="271" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{MAP_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="844448e6-2197-4ac1-b6fc-d4d18703d9a2" key="textField-36" mode="Transparent" x="236" y="248" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mediana_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="0ad4026a-f448-45c4-83c8-97b656d0a43b" key="textField-49" mode="Transparent" x="236" y="362" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{maior_sal_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="6268e474-1569-4d3a-bf19-639ab679a9c9" key="textField-32" mode="Transparent" x="236" y="308" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terc_quartil_empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="04cad3fc-e1ce-4221-8cf2-85c694e0a270" key="textField-42" mode="Transparent" x="236" y="286" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{MAP_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="7de5a0d7-574f-4472-a030-95851f67e332" key="textField-33" mode="Transparent" x="236" y="323" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terc_quartil_mercado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="false">
+				<reportElement uuid="844448e6-2197-4ac1-b6fc-d4d18703d9a2" key="textField-36" mode="Transparent" x="236" y="233" width="100" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mediana_empresa}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

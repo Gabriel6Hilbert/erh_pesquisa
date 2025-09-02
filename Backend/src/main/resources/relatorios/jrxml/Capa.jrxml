@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.0.0.final using JasperReports Library version 6.0.0  -->
+<!-- 2020-08-26T11:16:07 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Capa" pageWidth="535" pageHeight="802" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="c5ffeb5a-d255-4ae8-90a6-ce08aefa011f">
+	<property name="ireport.zoom" value="0.7513148009015844"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="COD_PESQ" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="PICTURE_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="NOME_PATROCINADORA" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_sql" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["select id, mes, ano, titulo from pesquisa as p where p.id = $P!{COD_PESQ}"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[$P!{p_sql}]]>
+	</queryString>
+	<!--<queryString>
+		<![CDATA["SELECT id, mes, ano, titulo FROM pesquisa WHERE id = $P!{COD_PESQ}]]>
+	</queryString>-->
+	<field name="id" class="java.lang.String"/>
+	<field name="mes" class="java.lang.String"/>
+	<field name="ano" class="java.lang.String"/>
+	<field name="titulo" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="802" splitType="Stretch">
+			<image scaleImage="RetainShape" hAlign="Center">
+				<reportElement x="128" y="83" width="277" height="133" uuid="80901ff5-8a8c-4fba-8aa3-f86a3dbd5d65"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"generica.jpg"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="80" y="231" width="407" height="407" uuid="b42171ab-c373-44ae-8692-c6b6fc6baf36"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"cifrao.jpg"]]></imageExpression>
+			</image>
+			<rectangle>
+				<reportElement x="28" y="638" width="470" height="72" backcolor="#9FC53E" uuid="f787e27e-0294-4588-b433-a55c964a6db0"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement mode="Transparent" x="37" y="648" width="353" height="72" forecolor="#333333" backcolor="#FFFFFF" uuid="235368cc-ebda-436c-af31-f44aa37998a1"/>
+				<textElement markup="none">
+					<font fontName="SansSerif" size="26" isBold="false" isItalic="true" isStrikeThrough="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{titulo} == null || $F{titulo}.length()==0) ? "Pesquisa de Remuneração Fixa e Total em Dinheiro" : $F{titulo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="250" y="714" width="98" height="24" forecolor="#333333" uuid="dbebf36c-3ed4-4368-9495-5c918f8803d6"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Calibri" size="12" isItalic="true" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{mes}.equals("1") ? "Janeiro" : ($F{mes}.equals("2") ? "Fevereiro":
+($F{mes}.equals("3") ? "Março": ($F{mes}.equals("4") ? "Abril":
+($F{mes}.equals("5") ? "Maio": ($F{mes}.equals("6") ? "Junho":
+($F{mes}.equals("7") ? "Julho": ($F{mes}.equals("8") ? "Agosto":
+($F{mes}.equals("9") ? "Setembro": ($F{mes}.equals("10") ? "Outubro":
+($F{mes}.equals("11") ? "Novembro": "Dezembro"))))))))))) + " de " + $F{ano}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="351" y="714" width="146" height="50" uuid="ae5dbe1c-75b5-4f9a-8f8c-eb1a9f61f277"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"logo.jpg"]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="29" y="139" width="1" height="499" forecolor="#9FC53E" uuid="ba084fff-d9fc-4e7a-bb5e-d850c56c2d71"/>
+			</line>
+			<line>
+				<reportElement x="497" y="139" width="1" height="499" forecolor="#9FC53E" uuid="e41188d5-b667-4de1-ba53-6eb1e04c7a8a"/>
+			</line>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Participantes" pageWidth="555" pageHeight="802" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="b728aa25-6849-4b49-87d5-e9f4e9316e99">
+	<property name="ireport.zoom" value="1.4641000000000088"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="COD_PESQ" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="PICTURE_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_sql" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["select e.razao, e.endereco, e.bairro, e.cep, e.cidade, e.uf, e.nomerespinfo, e.cargorespinfo, e.nomeresprh, e.cargoresprh, e.telefonerespinfo, e.telefoneresprh from empxpesq as ep, empresa as e where ep.pesquisa = $P!{COD_PESQ} and ep.empresa = e.id order by e.razao"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[$P!{p_sql}]]>
+	</queryString>
+	<!--<queryString>
+		<![CDATA[select e.razao, e.endereco, e.bairro, e.cep, e.cidade, e.uf, e.nomerespinfo, e.cargorespinfo, e.nomeresprh, e.cargoresprh, e.telefonerespinfo, e.telefoneresprh from empxpesq as ep, empresa as e where ep.pesquisa = $P!{COD_PESQ} and ep.empresa = e.id order by e.razao]]>
+	</queryString>-->
+	<field name="razao" class="java.lang.String"/>
+	<field name="endereco" class="java.lang.String"/>
+	<field name="bairro" class="java.lang.String"/>
+	<field name="cep" class="java.lang.String"/>
+	<field name="cidade" class="java.lang.String"/>
+	<field name="uf" class="java.lang.String"/>
+	<field name="nomerespinfo" class="java.lang.String"/>
+	<field name="cargorespinfo" class="java.lang.String"/>
+	<field name="nomeresprh" class="java.lang.String"/>
+	<field name="cargoresprh" class="java.lang.String"/>
+	<field name="telefonerespinfo" class="java.lang.String"/>
+	<field name="telefoneresprh" class="java.lang.String"/>
+	<field name="nome" class="java.lang.String"/>
+	<group name="Particip">
+		<groupExpression><![CDATA[$F{nome}]]></groupExpression>
+		<groupHeader>
+			<band/>
+		</groupHeader>
+		<groupFooter>
+			<band height="32">
+				<rectangle radius="7">
+					<reportElement uuid="4c5d6059-6f99-4586-9e63-e7318f122387" positionType="Float" x="19" y="3" width="517" height="22"/>
+					<graphicElement>
+						<pen lineWidth="0.0"/>
+					</graphicElement>
+				</rectangle>
+				<rectangle>
+					<reportElement uuid="4c5d6059-6f99-4586-9e63-e7318f122387" positionType="Float" x="19" y="0" width="517" height="13"/>
+					<graphicElement>
+						<pen lineWidth="0.0"/>
+					</graphicElement>
+				</rectangle>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band height="802">
+			<rectangle radius="7">
+				<reportElement uuid="38fc887f-480c-4f25-a031-287292944006" x="0" y="52" width="555" height="750" forecolor="#FFFFFF" backcolor="#DFE6EA"/>
+			</rectangle>
+		</band>
+	</background>
+	<columnHeader>
+		<band height="133" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="7455407f-2418-49fa-9aa9-b5493c994a8a" x="199" y="70" width="157" height="20" forecolor="#932721"/>
+				<textElement>
+					<font size="14"/>
+				</textElement>
+				<text><![CDATA[Empresas Participantes]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement uuid="4c5d6059-6f99-4586-9e63-e7318f122387" x="19" y="118" width="517" height="15"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="7">
+				<reportElement uuid="4c5d6059-6f99-4586-9e63-e7318f122387" x="19" y="112" width="517" height="13"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<image>
+				<reportElement uuid="7d1ff4cd-a1f4-44ef-bde8-96675bae5cda" x="458" y="0" width="97" height="38"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR} + "TOTAL.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="e394cd54-a8a7-417c-963b-004b7ef4b396" x="0" y="0" width="97" height="38"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR} + "generica.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="19" splitType="Stretch">
+			<rectangle>
+				<reportElement uuid="4c5d6059-6f99-4586-9e63-e7318f122387" x="19" y="0" width="517" height="19"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement uuid="f3ce8cac-5fb0-4108-ada3-59406947707b" x="29" y="1" width="507" height="17"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{razao}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="87">
+			<staticText>
+				<reportElement uuid="59e0f9bf-c12e-4a7d-869e-e7d71e20bb46" positionType="Float" x="199" y="40" width="139" height="20" forecolor="#932721"/>
+				<textElement>
+					<font fontName="SansSerif" size="12"/>
+				</textElement>
+				<text><![CDATA[www.totalconsult.com.br]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="be684370-6929-4a24-b7a7-064d1b862d85" positionType="Float" x="218" y="58" width="107" height="20" forecolor="#932721"/>
+				<textElement>
+					<font fontName="SansSerif" size="12"/>
+				</textElement>
+				<text><![CDATA[55 (31) 3334-1121]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>

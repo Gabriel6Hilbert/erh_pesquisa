@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Metodologia" pageWidth="555" pageHeight="802" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0e027903-b38f-4566-8189-780ad6a3f93d">
+	<property name="ireport.zoom" value="2.143588810000011"/>
+	<property name="ireport.x" value="32"/>
+	<property name="ireport.y" value="1130"/>
+	<parameter name="COD_PESQ" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="NOME_PATROCINADORA" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="PICTURE_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_sql" class="java.lang.String" isForPrompting="false">
+	<defaultValueExpression>
+		<![CDATA["select * from pesquisa where id = $P!{COD_PESQ}"]]>
+	</defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[$P!{p_sql}]]>
+	</queryString>
+	<field name="numdesvio" class="java.lang.Float"/>
+	<field name="numremuneracoes" class="java.lang.Integer"/>
+	<field name="cargahoraria" class="java.lang.String"/>
+	<field name="localdata" class="java.lang.String"/>
+	<field name="mes" class="java.lang.String"/>
+	<field name="ano" class="java.lang.String"/>
+	<field name="tiporemuneracao" class="java.lang.String"/>
+	<field name="metodologia" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="790" splitType="Stretch">
+			<rectangle radius="5">
+				<reportElement uuid="4b8f2012-fa27-4d98-ba86-002f2c2edca0" x="12" y="204" width="533" height="92" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="c305a3aa-138b-4803-931e-1040238c8b63" x="11" y="318" width="534" height="60" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="ba88f5a7-c95a-42c2-8481-8dfe125900ab" x="11" y="391" width="534" height="49" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="b4bb8139-1f94-4cce-af29-a01ac818c84c" x="12" y="452" width="533" height="36" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="3b23b83c-eef3-4d99-9e0f-2ed6079f3e7d" x="10" y="510" width="535" height="44" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="5">
+				<reportElement uuid="0aae87e4-14a6-4b8d-a3d1-48d4d4c48961" x="12" y="95" width="533" height="93" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="04824a6d-c1d6-4f56-954d-bc3669296d93" key="staticText-3" mode="Transparent" x="51" y="98" width="488" height="17" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Remuneração]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="e61190b6-d819-4176-9a2c-83c0b856306b" x="154" y="143" width="387" height="44"/>
+				<textElement textAlignment="Justified" markup="none">
+					<font size="11" isBold="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[É o salário nominal/base acrescido da média mensal (valor ano/12) de outras remunerações variáveis, tais como: participação nos lucros ou resultados, bônus, gratificações, prêmios, comissões, dentre outros.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7be28226-c8a4-4a34-80e6-db133660284f" x="51" y="220" width="490" height="72"/>
+				<textElement textAlignment="Justified">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[As informações salariais foram tabuladas por cargo, de acordo com as identificações realizadas com as empresas participantes deste estudo frente aos cargos padrão apresentados pela empresa Patrocinadora da pesquisa.
+Os valores estão em base mensal seja para remuneração fixa (salário nominal/base) e para a remuneração total (salário nominal + média mensal das parcelas variáveis).
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="759df54d-26f9-4320-9f2a-bbfd12c3a1af" key="staticText-5" mode="Transparent" x="50" y="205" width="491" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tabulação dos Dados]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f6121902-11ad-4383-9378-595da43f6891" x="51" y="334" width="489" height="44"/>
+				<textElement textAlignment="Justified">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[É o grupo de todas as empresas participantes da pesquisa que forneceram informações dos cargos pesquisados. Cada Empresa recebe um relatório com os seus cargos identificados e os respectivos valores comparados com o mercado representado pelas demais empresas.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="75ffdb55-1dd1-4542-b95b-fa0859aff24f" key="staticText-6" mode="Transparent" x="50" y="319" width="491" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Mercado Geral]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="18a98a9f-3f5a-4f22-903c-2200fc1c33ac" x="51" y="407" width="489" height="33"/>
+				<textElement textAlignment="Justified" markup="none">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Visando excluir valores discrepantes (menor e/ou maior) foi utilizado \"" + $F{numdesvio} + " desvio padrão\" como parâmetro de corte."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="56eb6756-c30d-4cde-a34f-1e3dc8a84ba3" key="staticText-7" mode="Transparent" x="51" y="392" width="490" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Depuração dos Dados]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="363e737b-4114-416e-ab90-8b14a1298232" key="staticText-8" mode="Transparent" x="51" y="453" width="490" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Mês base das Informações]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="9d1612e9-2606-4236-b4af-25d6a9c52efd" x="51" y="526" width="489" height="28"/>
+				<textElement textAlignment="Justified">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Os cargos estão com a jornada de trabalho mensal padronizada praticada pela empresa patrocinadora.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f54f02c7-46e4-4a3b-a214-bedd975f5e1e" key="staticText-9" mode="Transparent" x="51" y="511" width="490" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Jornada de trabalho]]></text>
+			</staticText>
+			<rectangle radius="5">
+				<reportElement uuid="a2bb2ed8-6ef4-4ad3-88fc-db23c3596abe" x="10" y="568" width="535" height="46" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="fa70912c-1978-4fa4-b3f1-aa258bb1894f" x="50" y="585" width="490" height="28"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[As empresas foram codificadas e suas informações tratadas apenas pela eRhemunerar, visando garantir absoluta confidencialidade da pesquisa.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="677de345-54c2-4ef8-8ad0-895ae5958fd8" key="staticText-10" mode="Transparent" x="51" y="570" width="490" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Codificação das Empresas]]></text>
+			</staticText>
+			<rectangle radius="5">
+				<reportElement uuid="24723d88-2d6b-43af-acc1-3b6be63fda7e" x="11" y="636" width="534" height="64" forecolor="#999999" backcolor="#FFFFFF"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="17d7907d-9d9f-4bf1-aedb-4804fbeb6c73" x="51" y="653" width="489" height="45"/>
+				<textElement textAlignment="Justified">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Informações sobre as práticas de RH e de Benefícios foram coletadas, analisadas e estão apresentadas em capítulo específico neste estudo. Estas informações certamente serão úteis para o alinhamento das políticas das Empresas.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b5dfbf4e-38cd-4763-a52d-29d338c7aa38" key="staticText-11" mode="Transparent" x="52" y="638" width="489" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Benefícios e Práticas de RH]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7822ac5a-2ae0-4299-bf27-3e08ad594b07" key="staticText-11" mode="Transparent" x="51" y="746" width="490" height="15" forecolor="#000000" backcolor="#FFFFFF">
+					<printWhenExpression><![CDATA[$F{metodologia} != null && $F{metodologia}.length() > 0]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Observações]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="b0369d90-bf77-4646-bf71-55699cb49227" x="24" y="96" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="bbe92a2f-404a-4539-970e-9f8de2a283c1" x="24" y="206" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="d9ae325b-04f7-47e5-8a7f-6b50cc8f0693" x="22" y="319" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="4804c5b4-f0cd-435f-bb4f-5aeeaf7bb4f2" x="22" y="393" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="85a97961-48b7-4e42-aa77-0f5fcb9def99" x="23" y="454" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="150cb6b3-9ea7-45cf-9e39-07dcd1c0b82c" x="23" y="511" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="5b8f17ac-15e7-42d3-b1c4-59c2b054967f" x="22" y="570" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="334d49b3-6622-4d5d-a47e-a355c4c6aca2" x="22" y="638" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement uuid="f836c3f6-766b-439b-bf78-aa34d11a6c1a" x="22" y="745" width="24" height="21">
+					<printWhenExpression><![CDATA[$F{metodologia} != null && $F{metodologia}.length() > 0]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<textField pattern="">
+				<reportElement uuid="e4434365-0833-4337-9993-2efbf2a6edee" x="51" y="761" width="490" height="19">
+					<printWhenExpression><![CDATA[$F{metodologia} != null && $F{metodologia}.length() > 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" markup="none">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{metodologia}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="47585027-37f1-4a6c-bb21-bb6a1377bf7e" x="89" y="55" width="386" height="26" forecolor="#000000" backcolor="#000000"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="false" isUnderline="false" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Metodologia de Tabulação das Informações Pesquisadas
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c35581d8-ce84-4517-a872-e733e9b833e0" x="51" y="115" width="103" height="20"/>
+				<textElement>
+					<font size="10" isBold="true" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Remuneração Fixa:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d08f253b-ea50-43cd-9125-76a1d7352c40" x="153" y="115" width="388" height="28"/>
+				<textElement textAlignment="Justified" markup="none">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[É o salário base ou também chamado nominal/base pago mensalmente pelas empresas.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3a2ff327-0ba4-497d-9c41-a1555f91f5c3" x="51" y="138" width="100" height="20"/>
+				<textElement>
+					<font size="10" isBold="true" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Total em Dinheiro:]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="4d0fe7e6-8c00-433f-90f6-9b746a662e2c" x="446" y="0" width="109" height="35"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"eRhemunerar.png"]]></imageExpression>
+			</image>
+			<image scaleImage="RetainShape">
+				<reportElement uuid="8c07f7fb-9613-4dd1-bcad-f5e988286454" x="2" y="1" width="99" height="53"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR} + "generica.jpg"]]></imageExpression>
+			</image>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement uuid="739c3592-c473-4eb9-a7cd-622d24c084af" key="textField-13" mode="Transparent" x="52" y="468" width="489" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Justified" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="11" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Para todas as empresas os valores salariais foram tabulados no mês " + ($F{mes}.equals("1") ? "Janeiro" : ($F{mes}.equals("2") ? "Fevereiro":
+($F{mes}.equals("3") ? "Março": ($F{mes}.equals("4") ? "Abril":
+($F{mes}.equals("5") ? "Maio": ($F{mes}.equals("6") ? "Junho":
+($F{mes}.equals("7") ? "Julho": ($F{mes}.equals("8") ? "Agosto":
+($F{mes}.equals("9") ? "Setembro": ($F{mes}.equals("10") ? "Outubro":
+($F{mes}.equals("11") ? "Novembro": "Dezembro"))))))))))) + " de " + $F{ano} + "."]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement uuid="83402257-1ced-4244-ae43-df3789f88db0" x="66" y="193" width="453" height="1" forecolor="#9FC53E"/>
+			</line>
+			<line>
+				<reportElement uuid="f749e63b-680e-4a25-9394-6892a700d7e4" x="66" y="307" width="453" height="1" forecolor="#9FC53E"/>
+			</line>
+			<line>
+				<reportElement uuid="fb1a803c-bc94-452b-a26f-99ea399c86cc" x="66" y="387" width="453" height="1" forecolor="#9FC53E"/>
+			</line>
+			<line>
+				<reportElement uuid="cca95e15-f87a-4998-8cc1-7c81fdcda623" x="66" y="446" width="453" height="1" forecolor="#9FC53E"/>
+			</line>
+			<line>
+				<reportElement uuid="798a49fa-7b06-4aeb-ba0b-14d1b8aafef9" x="66" y="497" width="453" height="1" forecolor="#9FC53E"/>
+			</line>
+			<line>
+				<reportElement uuid="a26e3675-cbe5-4046-a8fe-5b705fcaeb56" x="66" y="559" width="453" height="1" forecolor="#9FC53E"/>
+			</line>
+			<line>
+				<reportElement uuid="77d570a1-e88b-4821-b5e5-fa499e90f5fe" x="66" y="626" width="453" height="1" forecolor="#9FC53E"/>
+			</line>
+			<line>
+				<reportElement uuid="77d570a1-e88b-4821-b5e5-fa499e90f5fe" x="68" y="744" width="469" height="1" forecolor="#9FC53E"/>
+			</line>
+			<image>
+				<reportElement uuid="4e2ff00a-1c77-460a-a37b-9c88379058db" x="26" y="700" width="24" height="21"/>
+				<imageExpression><![CDATA[$P{PICTURE_DIR}+"icon.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="346f7ee7-4e87-4dae-9956-c215e4b1a630" x="55" y="716" width="490" height="19"/>
+				<textElement textAlignment="Justified" markup="none">
+					<font size="11" pdfEncoding="ISO-8859-1"/>
+				</textElement>
+				<text><![CDATA[Posicionamento do cargo dentro da estrutura da empresa.]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="8a252523-9de8-4e86-8a2c-1770365794b3" x="70" y="696" width="469" height="1" forecolor="#9FC53E"/>
+			</line>
+			<staticText>
+				<reportElement uuid="29de0eb0-2889-4f7c-8fd3-9329ceeabcf7" key="staticText-11" mode="Transparent" x="55" y="701" width="490" height="15" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="Arial" size="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" pdfEncoding="ISO-8859-1" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Nível]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="12"/>
+	</pageFooter>
+</jasperReport>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Inicial" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="150debbf-c12b-4377-9179-ae612917d183">
+	<property name="ireport.zoom" value="1.6105100000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COD_PESQ" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="PICTURE_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="NOME_PATROCINADORA" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="EXIBE_FREQUENCIA" class="java.lang.Boolean" isForPrompting="false"/>
+	<parameter name="p_sql" class="java.lang.String" isForPrompting="false">
+	<defaultValueExpression>
+		<![CDATA[
+			"SELECT id, numdesvio, numremuneracoes, cargahoraria, localdata, mes, ano from pesquisa as p where p.id = $P!{COD_PESQ}"
+			]]>
+	</defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[$P!{p_sql}]]>
+	</queryString>
+	<field name="numdesvio" class="java.lang.Float"/>
+	<field name="numremuneracoes" class="java.lang.Integer"/>
+	<field name="cargahoraria" class="java.lang.String"/>
+	<field name="localdata" class="java.lang.String"/>
+	<field name="mes" class="java.lang.String"/>
+	<field name="ano" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="183" splitType="Stretch">
+			<subreport>
+				<reportElement uuid="9d54c570-ee50-4201-9f6b-7b2cc58c9ea3" x="0" y="0" width="595" height="40"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="NOME_PATROCINADORA">
+					<subreportParameterExpression><![CDATA[$P{NOME_PATROCINADORA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="PICTURE_DIR">
+					<subreportParameterExpression><![CDATA[$P{PICTURE_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="COD_PESQ">
+					<subreportParameterExpression><![CDATA[$P{COD_PESQ}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Metodologia.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement uuid="e7cbc412-9a8d-4e83-980f-e008b9c496b1" x="0" y="140" width="595" height="43"/>
+				<subreportParameter name="EXIBE_FREQUENCIA">
+					<subreportParameterExpression><![CDATA[$P{EXIBE_FREQUENCIA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="NOME_PATROCINADORA">
+					<subreportParameterExpression><![CDATA[$P{NOME_PATROCINADORA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="PICTURE_DIR">
+					<subreportParameterExpression><![CDATA[$P{PICTURE_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="COD_PESQ">
+					<subreportParameterExpression><![CDATA[$P{COD_PESQ}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Medidas.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

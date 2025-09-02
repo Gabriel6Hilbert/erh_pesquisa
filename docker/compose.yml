@@ -1,0 +1,63 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: erh-db
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: erhemunerar
+      MYSQL_USER: erh
+      MYSQL_PASSWORD: erhpass
+      MYSQL_ROOT_PASSWORD: rootpass
+      TZ: America/Sao_Paulo
+    ports:
+      - "3307:3306"          
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [webnet]
+
+  api:
+    ports:
+      - "5001:5001"
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    container_name: erh-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - TZ=America/Sao_Paulo
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/erhemunerar?useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME=erh
+      - SPRING_DATASOURCE_PASSWORD=erhpass
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    restart: always
+    networks: [webnet]
+
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: erh-web
+    depends_on: [api]
+    ports:
+      - "80:80"
+    environment:
+      - TZ=America/Sao_Paulo
+    restart: always
+    networks: [webnet]
+
+networks:
+  webnet:
+    driver: bridge
+
+volumes:
+  dbdata:
